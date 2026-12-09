@@ -110,7 +110,7 @@ Never paste the row verbatim; always re-emit it through a CSV writer so quoting 
 
 Run all checks, then present a single pass/fail summary to the human.
 
-**a) Nine columns present.** The most common defect is a missing `contact` column (issue #77 submitted
+**a) Nine columns present** in the registrant's row (the list has a tenth, `registration`, which the bot writes into the row of its pull request; never the registrant). The most common defect is a missing `contact` column (issue #77 submitted
 5 fields), or the untouched template line still containing `name,@GitHub-handle,…` (issue #72).
 Registrations filed before the ECR columns were introduced have six — fill `ecr_until`/`ecr_checked`
 per (g) rather than rejecting the row. Registrations filed before the `fediverse` column have eight — leave `fediverse` empty.
@@ -240,7 +240,9 @@ with `closes #N`, which closes the issue on push to `master` — no separate clo
 ```bash
 gh issue comment <N> --body-file <draft.md>
 
-# append the normalised row (python3 csv writer, not echo, to get quoting right)
+# append the normalised row (python3 csv writer, not echo, to get quoting right).
+# Only when the row is added by hand instead of by `include`: its `registration`
+# column is the number <N> of this issue
 git add codecheckers.csv
 git commit -m "add @<login>, closes #<N>"
 git push origin master
