@@ -172,7 +172,7 @@ grep -in '<login>' codecheckers.csv                                # already lis
 Someone can be in the team but not the list (issue #68) — that changes the wording of the reply.
 
 **g) `ecr_until` / `ecr_checked`.** Values are `YYYY-MM` (the month eight years after the PhD was
-awarded), `open` (no PhD yet, so no end date), `expired` (has a PhD, no date available) or `NA`
+awarded), `open` (no PhD yet but working on one or planning to, so no end date), `expired` (no PhD planned, or has a PhD but no date available) or `NA`
 (unknown — **never** a synonym for "no"). `ecr_checked` is `<YYYY-MM>;<source URL>`, the URL being the
 person's ORCID profile when the date came from there, otherwise the registration issue; `NA` if never
 established. Verify a submitted date against ORCID (`/v3.0/<ORCID>/record`, look for a PhD/doctorate

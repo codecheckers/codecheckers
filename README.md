@@ -24,7 +24,7 @@ Instead of a boolean, we record **when the status ends** and **when we last esta
 | --- | --- |
 | `ecr_until` | `YYYY-MM` - the month the eight-year window closes. Somebody is currently an ECR if this is in the future. |
 | | `open` - is an ECR, but no end date can be determined yet, e.g., because the PhD is still ongoing. |
-| | `expired` - is not an ECR, but no date is available to say since when. |
+| | `expired` - is not an ECR, but no date is available to say since when. This includes people without a PhD who do not plan one. |
 | | `NA` - unknown, we have never established it. **`NA` never means "no".** |
 | `ecr_checked` | `<YYYY-MM>;<source URL>` - when the value was last established and what it is based on, either the person's ORCID profile (which carries the PhD date) or their registration issue (where they told us themselves). `NA` if never established. |
 
