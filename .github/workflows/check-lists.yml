@@ -3,12 +3,14 @@ name: check lists
 # Checks the rows a change adds to or alters in the three lists, with
 # `chekhov lists check`: the same program as the bot, run here as a command line
 # tool. No bot, no server and no token beyond the workflow's read-only one.
+# Run by hand (Actions, "Run workflow"), it checks every row instead.
 #
 # It runs on a pull request from a fork too, so nothing from the change is ever
 # run: the lists are read as data. Please keep it that way, and do not move it
 # to pull_request_target.
 
 on:
+  workflow_dispatch: # every row of the three lists
   pull_request:
     paths: ['*.csv', '.github/workflows/check-lists.yml']
   push:
@@ -42,6 +44,7 @@ jobs:
         run: go install "github.com/codecheckers/chekhov/cmd/chekhov@$CHEKHOV_VERSION"
 
       - name: the lists as they were
+        if: github.event_name != 'workflow_dispatch'
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
@@ -50,10 +53,13 @@ jobs:
             git show "$BASE:$list" > "$RUNNER_TEMP/base/$list" || rm "$RUNNER_TEMP/base/$list"
           done
 
-      - name: check the new and changed rows
+      - name: check the rows
         shell: bash # with pipefail, so that tee does not hide the verdict
         env:
           CHEKHOV_GH_ACCESS_TOKEN: ${{ github.token }} # to ask GitHub about handles
         run: |
-          "$(go env GOPATH)/bin/chekhov" lists check --online --base "$RUNNER_TEMP/base" . |
+          # Without --base every row is checked.
+          base=()
+          if [ "$GITHUB_EVENT_NAME" != workflow_dispatch ]; then base=(--base "$RUNNER_TEMP/base"); fi
+          "$(go env GOPATH)/bin/chekhov" lists check --online "${base[@]}" . |
             tee -a "$GITHUB_STEP_SUMMARY"

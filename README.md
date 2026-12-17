@@ -62,6 +62,7 @@ New reviewers are onboarded by the Reproducible AGILE team, see the [`reproducib
 
 Every pull request, and every push to `master`, that touches one of the three lists is checked by the [check lists](.github/workflows/check-lists.yml) workflow.
 Only the rows that are new or changed are checked.
+To check every row of the three lists, start the workflow by hand: *Actions*, *check lists*, *Run workflow*.
 The check fails for a row that is insufficient or contradicts itself or another row, e.g., an `ecr_until` without the source in `ecr_checked`, an empty `fields` column, a handle or ORCID that does not exist, or a second row for the same person.
 What it found is in the summary of the workflow run.
 
@@ -71,7 +72,7 @@ The workflow runs [chekhov](https://github.com/codecheckers/chekhov) as a comman
 go run ./cmd/chekhov lists check --online <path to this repository>
 ```
 
-Without `--base <old checkout>` this checks every row, including old ones the workflow leaves alone.
+Without `--base <old checkout>` this checks every row, as a run started by hand does.
 
 ## Sign up
 
