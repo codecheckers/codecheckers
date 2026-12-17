@@ -23,7 +23,7 @@ permissions:
 env:
   # The chekhov whose rules judge the rows, raised on purpose like any other
   # dependency: a commit of codecheckers/chekhov with `lists check`.
-  CHEKHOV_VERSION: a49695e516c48f7384b562021b2dc8701931f557
+  CHEKHOV_VERSION: a4927c7fa4b8df06eadef8b2f16e97577fe6def4
 
 jobs:
   lists:
