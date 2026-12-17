@@ -1,5 +1,5 @@
 name,handle,ORCID,contact,fields,languages,ecr_until,ecr_checked,fediverse,registration
-Stephen Eglen,@sje30,0000-0001-8607-8025,see ORCID page,neuroscience,"R, Matlab",2005-07,2026-08;https://orcid.org/0000-0001-8607-8025,@sje@fosstodon.org,
+Stephen Eglen,@sje30,0000-0001-8607-8025,sje30@cam.ac.uk,neuroscience,"R, Matlab",2005-07,2026-08;https://orcid.org/0000-0001-8607-8025,@sje@fosstodon.org,
 Daniel Nüst,@nuest,0000-0002-0024-5046,see ORCID page,"geospatial data analysis, containers","R, Python, JavaScript, Java",2030-02,2026-08;https://orcid.org/0000-0002-0024-5046,@nuest@mstdn.social,
 Jeremy Leipzig,@leipzig,0000-0001-7224-9620,leipzig@gmail.com,"bioinformatics, metadata, pipelines, big data","R, Python, Perl",2029-12,2026-08;https://orcid.org/0000-0001-7224-9620,,1
 Nathan Skene,@NathanSkene,0000-0002-6807-3180,n.skene@imperial.ac.uk,"single cell genomics, psychiatric genetics","R, NextFlow",2022-12,2026-08;https://orcid.org/0000-0002-6807-3180,,3
@@ -45,7 +45,7 @@ Reka Kugyelka,@rkugyelka,0000-0003-1784-1773,reka.kugyelka@gmail.com,"immunology
 Jai Balani,@jaibalani,0009-0003-4628-6155,jai.balani@gmail.com,"Data Privacy, Data Security, Data Engineering, Algorithms, AI","Python, SQL, Scala, Java",NA,NA,,45
 Nikita Mozgunov,@nikotinz,0000-0003-0941-718X,mozgunov.n@gmail.com,"geography, spatial analysis, GIS",R (intermediate),NA,NA,,46
 Silvin Willemsen,@SilvinWillemsen,0000-0002-4062-5473,silvinwillemsen@gmail.com,"audio technology, physical modelling, digital signal processing, acoustics, virtual reality","C++ (highly proficient), MATLAB (highly proficient), Unity / C# (proficient), Python (know how to run code, not proficient)",NA,NA,,50
-Ramiro Bravo,@rbravos,0009-0000-7399-1448,ramiro.bravo@manchester.ac.uk & ramirobravo@gmail.com,"digital health, health data management, data management, data analytics and visualisations, data engineering, FAIR data","Python (Intermediate), SQL (expert), Data analysis and visualisations with Streamlit, R (beginner), C# (Intermediate), REDCap (Intermediate), PowerBI",2024-02,2026-08;https://orcid.org/0009-0000-7399-1448,,51
+Ramiro Bravo,@rbravos,0009-0000-7399-1448,ramirobravo@gmail.com,"digital health, health data management, data management, data analytics and visualisations, data engineering, FAIR data","Python (Intermediate), SQL (expert), Data analysis and visualisations with Streamlit, R (beginner), C# (Intermediate), REDCap (Intermediate), PowerBI",2024-02,2026-08;https://orcid.org/0009-0000-7399-1448,,51
 Frank Ostermann,@foost,0000-0002-9317-8291,see ORCID page,geospatial analysis,"Python, R",2017-03,2026-08;https://orcid.org/0000-0002-9317-8291,@f_ostermann@mstdn.social,52
 Egor Kotov,@e-kotov,0000-0001-6690-5345,see ORCID page,"spatial data analysis, GIScience, big data, containers","R (expert, package dev)",NA,NA,@EgorKotov@datasci.social,53
 Néstor De la Paz Ruíz,@delapazruiz,0000-0002-8941-4677,see ORCID page,"geospatial, models, water & health","R, Netlogo",2033-09,2026-08;https://orcid.org/0000-0002-8941-4677,,49
@@ -72,7 +72,7 @@ Fursham Hamid,@fursham-h,0000-0002-6846-7382,fursham.hamid@kcl.ac.uk,"transcript
 Jane Yan To Ling,@JaneYTLing,0000-0003-2443-1561,see ORCID page,"neuroscience, image analysis, fluorescence images, medical images","Matlab, Python, ImageJ macro",2030-09,2026-08;https://orcid.org/0000-0003-2443-1561,,83
 Gaurav Ray,@gray95,0000-0003-1956-7659,giyman@pm.me,"particle physics simulations, numerical methods, HPC","C, C++, Python",2031-03,2026-08;https://orcid.org/0000-0003-1956-7659,,84
 Karla Lozano Gonzalez,@KarlaLG91,0000-0003-0329-4668,klg1219sh@gmail.com,"transcriptomics, scRNAseq, NGS sequencing, neuroscience, HPC","R, Nextflow, BASH",expired,2026-08;https://github.com/codecheckers/codecheckers/issues/85,,85
-Jinxin Ma,@JiaoMaWHU,0009-0004-7586-859X,https://www.linkedin.com/in/jinxin-ma-5b2796147/,"machine learning, distributed system, seismology, high-performance computing, reproducible research","Python (advanced), Java, C/C++",NA,NA,,86
+Jinxin Ma,@JiaoMaWHU,0009-0004-7586-859X,see ORCID page,"machine learning, distributed system, seismology, high-performance computing, reproducible research","Python (advanced), Java, C/C++",NA,NA,,86
 Joseph Gaudard,@jogaudard,0000-0002-6989-7624,Joseph.gaudard@pm.me,"plant ecology, ecosystem functioning, biogeochemical cycling","R (advanced), Python (basic)",open,2026-08;https://github.com/codecheckers/codecheckers/issues/87,,87
 Arati Uday Kamat,@aartikamat,0009-0000-4781-312X,arati.kamat@ieee.org,"financial market data, blockchain data, reproducibility, statistics, time series, data quality","Python, SQL, JavaScript (Node.js)",open,2026-10;https://github.com/codecheckers/codecheckers/issues/91,,91
 Nataliia Petliak,@natuthepatatu,0009-0008-3939-1244,petliaknatalia@gmail.com,"research software engineering, digital health","data analysis and ML with Python (intermediate), R (basic)",NA,2026-10;https://github.com/codecheckers/codecheckers/issues/88,,88
