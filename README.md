@@ -58,6 +58,21 @@ As with the institutional list, overlap with `codecheckers.csv` is allowed and e
 Please do not contact AGILE codecheckers with requests for volunteer checks - they review the submissions assigned to them by the initiative.
 New reviewers are onboarded by the Reproducible AGILE team, see the [`reproducible-agile`](https://github.com/reproducible-agile) organisation.
 
+## Checks on changes to the lists
+
+Every pull request, and every push to `master`, that touches one of the three lists is checked by the [check lists](.github/workflows/check-lists.yml) workflow.
+Only the rows that are new or changed are checked.
+The check fails for a row that is insufficient or contradicts itself or another row, e.g., an `ecr_until` without the source in `ecr_checked`, an empty `fields` column, a handle or ORCID that does not exist, or a second row for the same person.
+What it found is in the summary of the workflow run.
+
+The workflow runs [chekhov](https://github.com/codecheckers/chekhov) as a command line tool, so you can run the same check yourself, from a chekhov checkout:
+
+```bash
+go run ./cmd/chekhov lists check --online <path to this repository>
+```
+
+Without `--base <old checkout>` this checks every row, including old ones the workflow leaves alone.
+
 ## Sign up
 
 If you want to [get involved](https://codecheck.org.uk/get-involved) as a codechecker, we need to run through the following steps:

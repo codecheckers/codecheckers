@@ -1,0 +1,59 @@
+name: check lists
+
+# Checks the rows a change adds to or alters in the three lists, with
+# `chekhov lists check`: the same program as the bot, run here as a command line
+# tool. No bot, no server and no token beyond the workflow's read-only one.
+#
+# It runs on a pull request from a fork too, so nothing from the change is ever
+# run: the lists are read as data. Please keep it that way, and do not move it
+# to pull_request_target.
+
+on:
+  pull_request:
+    paths: ['*.csv', '.github/workflows/check-lists.yml']
+  push:
+    branches: [master]
+    paths: ['*.csv', '.github/workflows/check-lists.yml']
+
+permissions:
+  contents: read
+
+env:
+  # The chekhov whose rules judge the rows, raised on purpose like any other
+  # dependency: a commit of codecheckers/chekhov with `lists check`.
+  CHEKHOV_VERSION: a49695e516c48f7384b562021b2dc8701931f557
+
+jobs:
+  lists:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0 # the lists as they were are read from the history
+
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.26'
+          cache: false
+
+      # Outside the checkout, so that nothing in it has a say in the build.
+      - name: install chekhov
+        working-directory: ${{ runner.temp }}
+        run: go install "github.com/codecheckers/chekhov/cmd/chekhov@$CHEKHOV_VERSION"
+
+      - name: the lists as they were
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          mkdir "$RUNNER_TEMP/base"
+          for list in codecheckers.csv institutional-codecheckers.csv agile-codecheckers.csv; do
+            git show "$BASE:$list" > "$RUNNER_TEMP/base/$list" || rm "$RUNNER_TEMP/base/$list"
+          done
+
+      - name: check the new and changed rows
+        shell: bash # with pipefail, so that tee does not hide the verdict
+        env:
+          CHEKHOV_GH_ACCESS_TOKEN: ${{ github.token }} # to ask GitHub about handles
+        run: |
+          "$(go env GOPATH)/bin/chekhov" lists check --online --base "$RUNNER_TEMP/base" . |
+            tee -a "$GITHUB_STEP_SUMMARY"
